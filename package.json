@@ -1,0 +1,18 @@
+{
+  "name": "genshin-gacha-plugin",
+  "version": "1.5.3",
+  "description": "TRSS-Yunzai 原神祈愿记录导入与分析插件",
+  "type": "module",
+  "main": "index.js",
+  "private": true,
+  "license": "MIT",
+  "author": "sqb2020",
+  "homepage": "https://github.com/sqb2020/genshin-gacha-plugin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sqb2020/genshin-gacha-plugin.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sqb2020/genshin-gacha-plugin/issues"
+  }
+}

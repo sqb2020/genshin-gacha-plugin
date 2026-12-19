@@ -1,0 +1,375 @@
+{
+  "schema_version": "1.0.0",
+  "game": "genshin",
+  "audience": "private",
+  "generated_at": "2026-09-19T04:05:00Z",
+  "time_basis": "provider-local",
+  "account": {
+    "uid": "demo",
+    "nick_name": "示例旅行者",
+    "region": "虚构记录"
+  },
+  "summary": {
+    "total_count": 2052,
+    "five_star_count": 38,
+    "four_star_count": 183,
+    "three_star_count": 1831,
+    "average_draws": 52.37,
+    "first_time": "2025-12-31 11:59:42",
+    "last_time": "2026-09-19 12:00:00",
+    "latest_import_time": "2026-09-19 12:05:00",
+    "unknown_pool_count": 0
+  },
+  "luck": {
+    "score": 57,
+    "label": "平稳发挥",
+    "sample_size": 38,
+    "formula_version": "pity-normalized-v1",
+    "explanation": "仅按已完成五星周期的出金抽数计算，不包含 UP 命中率；虚构演示不对应真实账号，也不进入玩家排名。"
+  },
+  "pity": {
+    "pools": [
+      {
+        "key": "character",
+        "label": "角色活动祈愿",
+        "total_count": 1557,
+        "five_star_count": 30,
+        "average_draws": 50.5,
+        "average_featured_draws": 75.75,
+        "current_pity": 42,
+        "featured_count": 20,
+        "off_banner_count": 10,
+        "guarantee_state": "not_guaranteed",
+        "metric_basis": {
+          "coverage": "full",
+          "last_five_star_time": "2026-09-18 12:00:00",
+          "recognized_count": 30,
+          "unrecognized_count": 0
+        },
+        "first_time": "2025-12-31 11:59:42",
+        "last_time": "2026-09-19 12:00:00"
+      },
+      {
+        "key": "weapon",
+        "label": "武器活动祈愿",
+        "total_count": 234,
+        "five_star_count": 4,
+        "average_draws": 55.5,
+        "average_featured_draws": 74,
+        "current_pity": 12,
+        "featured_count": 3,
+        "off_banner_count": 1,
+        "guarantee_state": "not_guaranteed",
+        "metric_basis": {
+          "coverage": "full",
+          "last_five_star_time": "2026-09-18 12:00:00",
+          "recognized_count": 4,
+          "unrecognized_count": 0
+        },
+        "first_time": "2026-08-22 11:59:16",
+        "last_time": "2026-09-19 12:00:00"
+      },
+      {
+        "key": "standard",
+        "label": "常驻祈愿",
+        "total_count": 185,
+        "five_star_count": 3,
+        "average_draws": 59,
+        "average_featured_draws": null,
+        "current_pity": 8,
+        "featured_count": 0,
+        "off_banner_count": 0,
+        "guarantee_state": "not_applicable",
+        "metric_basis": {
+          "coverage": "full",
+          "last_five_star_time": "2026-09-18 12:00:00",
+          "recognized_count": null,
+          "unrecognized_count": null
+        },
+        "first_time": "2026-08-31 11:58:48",
+        "last_time": "2026-09-19 12:00:00"
+      },
+      {
+        "key": "chronicled",
+        "label": "集录祈愿",
+        "total_count": 76,
+        "five_star_count": 1,
+        "average_draws": 76,
+        "average_featured_draws": 76,
+        "current_pity": 0,
+        "featured_count": 1,
+        "off_banner_count": 0,
+        "guarantee_state": "unknown",
+        "metric_basis": {
+          "coverage": "full",
+          "last_five_star_time": "2026-09-18 12:00:00",
+          "recognized_count": 1,
+          "unrecognized_count": 0
+        },
+        "first_time": "2026-09-18 11:58:45",
+        "last_time": "2026-09-18 12:00:00"
+      },
+      {
+        "key": "beginner",
+        "label": "新手祈愿",
+        "total_count": 0,
+        "five_star_count": 0,
+        "average_draws": null,
+        "average_featured_draws": null,
+        "current_pity": 0,
+        "featured_count": 0,
+        "off_banner_count": 0,
+        "guarantee_state": "not_applicable",
+        "metric_basis": {
+          "coverage": "full",
+          "last_five_star_time": null,
+          "recognized_count": null,
+          "unrecognized_count": null
+        },
+        "first_time": null,
+        "last_time": null
+      }
+    ]
+  },
+  "timeline": {
+    "items": [
+      {
+        "time": "2026-09-18 12:00:00",
+        "name": "阿贝多",
+        "item_type": "character",
+        "pool": "chronicled",
+        "pool_label": "集录祈愿",
+        "draw_count": 76,
+        "up_status": "featured"
+      },
+      {
+        "time": "2026-09-18 12:00:00",
+        "name": "刻晴",
+        "item_type": "character",
+        "pool": "standard",
+        "pool_label": "常驻祈愿",
+        "draw_count": 76,
+        "up_status": "not_applicable"
+      },
+      {
+        "time": "2026-09-18 12:00:00",
+        "name": "雾切之回光",
+        "item_type": "weapon",
+        "pool": "weapon",
+        "pool_label": "武器活动祈愿",
+        "draw_count": 76,
+        "up_status": "featured"
+      },
+      {
+        "time": "2026-09-18 12:00:00",
+        "name": "枫原万叶",
+        "item_type": "character",
+        "pool": "character",
+        "pool_label": "角色活动祈愿",
+        "draw_count": 76,
+        "up_status": "featured"
+      },
+      {
+        "time": "2026-09-09 12:00:00",
+        "name": "七七",
+        "item_type": "character",
+        "pool": "standard",
+        "pool_label": "常驻祈愿",
+        "draw_count": 28,
+        "up_status": "not_applicable"
+      },
+      {
+        "time": "2026-09-09 12:00:00",
+        "name": "天空之刃",
+        "item_type": "weapon",
+        "pool": "weapon",
+        "pool_label": "武器活动祈愿",
+        "draw_count": 28,
+        "up_status": "off_banner"
+      },
+      {
+        "time": "2026-09-09 12:00:00",
+        "name": "莫娜",
+        "item_type": "character",
+        "pool": "character",
+        "pool_label": "角色活动祈愿",
+        "draw_count": 28,
+        "up_status": "off_banner"
+      },
+      {
+        "time": "2026-08-31 12:00:00",
+        "name": "莫娜",
+        "item_type": "character",
+        "pool": "standard",
+        "pool_label": "常驻祈愿",
+        "draw_count": 73,
+        "up_status": "not_applicable"
+      },
+      {
+        "time": "2026-08-31 12:00:00",
+        "name": "护摩之杖",
+        "item_type": "weapon",
+        "pool": "weapon",
+        "pool_label": "武器活动祈愿",
+        "draw_count": 73,
+        "up_status": "featured"
+      },
+      {
+        "time": "2026-08-31 12:00:00",
+        "name": "雷电将军",
+        "item_type": "character",
+        "pool": "character",
+        "pool_label": "角色活动祈愿",
+        "draw_count": 73,
+        "up_status": "featured"
+      },
+      {
+        "time": "2026-08-22 12:00:00",
+        "name": "雾切之回光",
+        "item_type": "weapon",
+        "pool": "weapon",
+        "pool_label": "武器活动祈愿",
+        "draw_count": 45,
+        "up_status": "featured"
+      },
+      {
+        "time": "2026-08-22 12:00:00",
+        "name": "枫原万叶",
+        "item_type": "character",
+        "pool": "character",
+        "pool_label": "角色活动祈愿",
+        "draw_count": 45,
+        "up_status": "featured"
+      },
+      {
+        "time": "2026-08-13 12:00:00",
+        "name": "莫娜",
+        "item_type": "character",
+        "pool": "character",
+        "pool_label": "角色活动祈愿",
+        "draw_count": 62,
+        "up_status": "off_banner"
+      },
+      {
+        "time": "2026-08-04 12:00:00",
+        "name": "雷电将军",
+        "item_type": "character",
+        "pool": "character",
+        "pool_label": "角色活动祈愿",
+        "draw_count": 19,
+        "up_status": "featured"
+      },
+      {
+        "time": "2026-07-26 12:00:00",
+        "name": "枫原万叶",
+        "item_type": "character",
+        "pool": "character",
+        "pool_label": "角色活动祈愿",
+        "draw_count": 76,
+        "up_status": "featured"
+      },
+      {
+        "time": "2026-07-17 12:00:00",
+        "name": "莫娜",
+        "item_type": "character",
+        "pool": "character",
+        "pool_label": "角色活动祈愿",
+        "draw_count": 28,
+        "up_status": "off_banner"
+      },
+      {
+        "time": "2026-07-08 12:00:00",
+        "name": "雷电将军",
+        "item_type": "character",
+        "pool": "character",
+        "pool_label": "角色活动祈愿",
+        "draw_count": 73,
+        "up_status": "featured"
+      },
+      {
+        "time": "2026-06-29 12:00:00",
+        "name": "枫原万叶",
+        "item_type": "character",
+        "pool": "character",
+        "pool_label": "角色活动祈愿",
+        "draw_count": 45,
+        "up_status": "featured"
+      },
+      {
+        "time": "2026-06-20 12:00:00",
+        "name": "莫娜",
+        "item_type": "character",
+        "pool": "character",
+        "pool_label": "角色活动祈愿",
+        "draw_count": 62,
+        "up_status": "off_banner"
+      },
+      {
+        "time": "2026-06-11 12:00:00",
+        "name": "雷电将军",
+        "item_type": "character",
+        "pool": "character",
+        "pool_label": "角色活动祈愿",
+        "draw_count": 19,
+        "up_status": "featured"
+      }
+    ],
+    "total": 38,
+    "truncated": true
+  },
+  "collection": {
+    "items": []
+  },
+  "statistics": {
+    "analysis_version": 2,
+    "computed_at": "2026-09-19 12:05:00",
+    "statistics_source": "server",
+    "latest_import_status": "succeeded",
+    "up_rule_status": "complete",
+    "catalog_rule_version": "fictional-product-demo-v1",
+    "coverage": {
+      "status": "full",
+      "pools": [
+        {
+          "key": "character",
+          "label": "角色活动祈愿",
+          "status": "full",
+          "last_full_verified_at": "2026-09-19 12:05:00",
+          "last_quick_updated_at": null
+        },
+        {
+          "key": "weapon",
+          "label": "武器活动祈愿",
+          "status": "full",
+          "last_full_verified_at": "2026-09-19 12:05:00",
+          "last_quick_updated_at": null
+        },
+        {
+          "key": "standard",
+          "label": "常驻祈愿",
+          "status": "full",
+          "last_full_verified_at": "2026-09-19 12:05:00",
+          "last_quick_updated_at": null
+        },
+        {
+          "key": "chronicled",
+          "label": "集录祈愿",
+          "status": "full",
+          "last_full_verified_at": "2026-09-19 12:05:00",
+          "last_quick_updated_at": null
+        },
+        {
+          "key": "beginner",
+          "label": "新手祈愿",
+          "status": "full",
+          "last_full_verified_at": "2026-09-19 12:05:00",
+          "last_quick_updated_at": null
+        }
+      ]
+    },
+    "source": {
+      "summary_version": 2,
+      "computed_at": "2026-09-19 12:05:00"
+    }
+  }
+}

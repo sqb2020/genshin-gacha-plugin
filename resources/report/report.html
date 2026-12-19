@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<style>
+{{@ fontCss}}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1000px; }
+body {
+  background: #131228;
+  color: #f1eefc;
+  font-family: "GachaBold", "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+#container {
+  width: 1000px;
+  padding: 24px 26px 18px;
+  background-color: #131228;
+  background-image:
+    radial-gradient(ellipse 55% 30% at 12% 4%, rgba(121, 89, 194, 0.32), transparent 65%),
+    radial-gradient(ellipse 50% 28% at 88% 10%, rgba(224, 174, 95, 0.16), transparent 65%),
+    radial-gradient(ellipse 55% 32% at 50% 100%, rgba(39, 117, 133, 0.30), transparent 68%),
+    repeating-radial-gradient(ellipse at 88% 8%, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 30px),
+    linear-gradient(160deg, #15142d 0%, #1c1b3d 46%, #1b2442 100%);
+}
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 18px 14px;
+  margin-bottom: 14px;
+  border-radius: 22px;
+  background: rgba(21, 19, 44, 0.42);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+.avatar-ring {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  padding: 3px;
+  overflow: hidden;
+  background: linear-gradient(145deg, #f6df9f, #c99645 60%, #f3d283);
+  box-shadow: 0 0 24px rgba(244, 208, 132, 0.28);
+}
+.avatar-ring img { width: 100%; height: 100%; border-radius: 50%; display: block; object-fit: cover; background: #2a244a; }
+.avatar-ring span {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 35% 28%, #3b3466, #211e43 75%);
+  color: #f5d992;
+  font-size: 30px;
+  font-family: "GachaBold", sans-serif;
+}
+.hero-name { margin-top: 10px; font-size: 26px; color: #ffffff; letter-spacing: 1px; }
+.hero-meta { margin-top: 5px; font-size: 15px; color: #d6d1ec; letter-spacing: 0.5px; }
+.hero-time { margin-top: 4px; font-size: 13.5px; color: #a7a1c2; }
+
+.verdict-card {
+  border-radius: 20px;
+  padding: 18px 22px 16px;
+  background: rgba(31, 28, 62, 0.56);
+  border: 1px solid rgba(243, 207, 131, 0.26);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  text-align: center;
+}
+.verdict-kicker { font-size: 15.5px; color: #d3cdea; }
+.verdict-label {
+  margin-top: 6px;
+  font-size: 45px;
+  line-height: 1.25;
+  letter-spacing: 6px;
+  color: #f3d184;
+  text-shadow: 0 3px 14px rgba(243, 209, 132, 0.22);
+}
+.verdict-sub { margin-top: 5px; font-size: 14px; color: #b3adcc; }
+.verdict-sub b { color: #e8cd8a; font-weight: normal; font-family: "GachaNum", "GachaBold", sans-serif; }
+
+.stat-grid {
+  margin-top: 15px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  row-gap: 14px;
+}
+.stat-cell { text-align: center; border-left: 1px solid rgba(255, 255, 255, 0.08); padding: 0 6px; }
+.stat-cell:nth-child(4n + 1) { border-left: none; }
+.stat-value {
+  font-size: 30px;
+  line-height: 1.25;
+  color: #f2d28a;
+  font-family: "GachaNum", "GachaBold", sans-serif;
+}
+.stat-value small { font-size: 13px; margin-left: 2px; color: #d5c08c; font-family: "GachaBold", sans-serif; }
+.stat-label { margin-top: 3px; font-size: 14px; color: #b4aecf; }
+
+.section-head { display: flex; align-items: center; justify-content: space-between; margin: 16px 4px 10px; }
+.section-title { display: flex; align-items: center; gap: 9px; font-size: 22px; color: #ffffff; letter-spacing: 1px; }
+.section-title .bar { width: 5px; height: 21px; border-radius: 3px; background: linear-gradient(180deg, #f4d88f, #c18d3d); }
+.section-right { font-size: 13.5px; color: #a6a0c0; }
+
+.pool-card {
+  background: rgba(30, 28, 60, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 18px;
+  padding: 16px 18px 18px;
+  margin-bottom: 14px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.pool-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.pool-title-wrap { display: flex; align-items: center; gap: 10px; }
+.pool-title { font-size: 22px; color: #ffffff; letter-spacing: 0.5px; }
+.verdict-badge { padding: 4px 13px; border-radius: 8px; font-size: 14px; letter-spacing: 1px; }
+.verdict-badge.bad { background: #b23b35; color: #ffe9e6; box-shadow: 0 2px 8px rgba(178, 59, 53, 0.35); }
+.verdict-badge.mid { background: #8b6426; color: #fff0cf; }
+.verdict-badge.good { background: #1c8176; color: #e3fbf6; }
+.verdict-badge.neutral { background: #3d3a63; color: #cfcae8; }
+.pool-stats { display: flex; align-items: center; gap: 22px; }
+.ps { text-align: center; }
+.ps-val { font-size: 25px; color: #f2d28a; font-family: "GachaNum", "GachaBold", sans-serif; line-height: 1.2; }
+.ps-val small { font-size: 12px; margin-left: 2px; color: #d5c08c; font-family: "GachaBold", sans-serif; }
+.ps-label { margin-top: 2px; font-size: 12.5px; color: #aaa4c4; }
+
+.pool-sub-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin: 9px 0 12px; }
+.pool-sub { font-size: 13.5px; color: #b0aac9; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  line-height: 1.35;
+  white-space: nowrap;
+  background: rgba(255, 255, 255, 0.07);
+  color: #d2cce5;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.chip b { font-family: "GachaNum", "GachaBold", sans-serif; font-weight: normal; font-size: 15px; color: #f3d58f; }
+.chip.guaranteed { background: rgba(203, 146, 42, 0.22); color: #ffe0a0; border-color: rgba(243, 207, 131, 0.4); }
+.chip.not_guaranteed { background: rgba(35, 126, 112, 0.24); color: #b9efe6; border-color: rgba(92, 194, 177, 0.32); }
+.chip.unknown { color: #b8b2ce; }
+.chip.predict { background: rgba(92, 77, 161, 0.26); color: #d7cffa; border-color: rgba(151, 134, 224, 0.3); }
+.chip.next { background: rgba(47, 92, 146, 0.28); color: #c3dcff; border-color: rgba(114, 164, 224, 0.3); }
+
+.cards-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: stretch; }
+.pity-tile {
+  width: 78px;
+  height: 148px;
+  border-radius: 13px;
+  border: 1.5px dashed rgba(243, 213, 143, 0.55);
+  background: rgba(255, 255, 255, 0.035);
+  color: #f2d28a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.pity-tile-label { font-size: 11px; color: #c9b88f; }
+.pity-tile-num { font-size: 31px; line-height: 1.1; font-family: "GachaNum", "GachaBold", sans-serif; }
+.pity-tile-unit { font-size: 11px; color: #c9b88f; }
+
+.star-card {
+  position: relative;
+  width: 104px;
+  height: 148px;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #4a3934;
+  border: 1px solid rgba(243, 213, 143, 0.75);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+}
+.star-card.off { border-color: rgba(255, 125, 113, 0.72); }
+.star-art {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(160deg, #9c6e4c 0%, #7c543e 55%, #654133 100%);
+}
+.star-art img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.star-card.weapon .star-art { background: linear-gradient(160deg, #8d6d52 0%, #6f5349 60%, #57414a 100%); }
+.star-card.weapon .star-art img { object-fit: contain; padding: 8px; }
+.star-fallback { font-size: 38px; color: #f9e2b0; font-family: "GachaBold", sans-serif; }
+.star-count {
+  height: 32px;
+  background: #f4ead8;
+  color: #46341f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  font-size: 12.5px;
+}
+.star-count b { font-family: "GachaNum", "GachaBold", sans-serif; font-size: 20px; font-weight: normal; color: #3c2c19; }
+.star-count small { font-size: 12px; color: #7f6947; margin-left: 1px; }
+.star-up {
+  position: absolute;
+  top: 5px;
+  left: 5px;
+  z-index: 2;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: rgba(17, 108, 99, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #e9fffb;
+  font-size: 9.5px;
+  letter-spacing: 0.5px;
+}
+.star-stamp {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 2;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid #ff8077;
+  background: rgba(80, 20, 24, 0.78);
+  color: #ff9188;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  box-shadow: 0 0 0 2px rgba(80, 20, 24, 0.35), 0 2px 6px rgba(0, 0, 0, 0.35);
+  transform: rotate(-12deg);
+}
+.empty-row { padding: 20px 4px; color: #9a94b5; font-size: 13.5px; }
+.empty-all { padding: 34px 24px; text-align: center; color: #9a94b5; font-size: 15px; border-radius: 18px; background: rgba(255,255,255,0.05); }
+
+.note {
+  margin: 2px 2px 12px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: rgba(203, 146, 42, 0.18);
+  border: 1px solid rgba(243, 207, 131, 0.32);
+  color: #ffe0a6;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 13px 4px 0;
+  font-size: 13px;
+  color: #9b95b8;
+}
+</style>
+</head>
+<body>
+<div id="container">
+  <div class="hero">
+    <div class="avatar-ring">{{if avatarSrc}}<img src="{{avatarSrc}}" alt="" />{{else}}<span>{{accountInitial}}</span>{{/if}}</div>
+    <div class="hero-name">{{nickname}}</div>
+    <div class="hero-meta">原神 · {{regionName}} · UID {{uidTail}}</div>
+    <div class="hero-time">记录时间 {{firstTime}} ~ {{lastTime}} · 最近同步 {{latestImportTime}}</div>
+  </div>
+
+  <div class="verdict-card">
+    <div class="verdict-kicker">经分析，你从 {{firstTime}} 至今的抽卡欧皇度为：</div>
+    <div class="verdict-label">{{verdictLabel}}</div>
+    <div class="verdict-sub">欧非评分 <b>{{verdictScore}}</b> · 五星平均 <b>{{averageDraws}}</b> 抽 · 总祈愿数 <b>{{total}}</b> 抽</div>
+    <div class="stat-grid">
+      {{each stats s}}
+      <div class="stat-cell">
+        <div class="stat-value">{{s.value}}{{if s.unit}}<small>{{s.unit}}</small>{{/if}}</div>
+        <div class="stat-label">{{s.label}}</div>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div class="section-title"><span class="bar"></span>抽卡总结</div>
+    <div class="section-right">共 {{fiveStarCount}} 个五星 · 统计口径：{{coverageText}}</div>
+  </div>
+
+  {{each pools p}}
+  <div class="pool-card">
+    <div class="pool-head">
+      <div class="pool-title-wrap">
+        <span class="pool-title">{{p.label}}</span>
+        <span class="verdict-badge {{p.verdictClass}}">{{p.verdictText}}</span>
+      </div>
+      <div class="pool-stats">
+        <div class="ps"><div class="ps-val">{{p.total}}</div><div class="ps-label">总抽数</div></div>
+        <div class="ps"><div class="ps-val">{{p.avg}}<small>抽</small></div><div class="ps-label">平均每五星</div></div>
+        {{if p.avgFeaturedText}}<div class="ps"><div class="ps-val">{{p.avgFeaturedText}}<small>抽</small></div><div class="ps-label">平均每UP</div></div>{{/if}}
+        {{if p.hasUpRate}}<div class="ps"><div class="ps-val">{{p.upRatePercent}}<small>%</small></div><div class="ps-label">{{p.upRateLabel}}</div></div>{{/if}}
+      </div>
+    </div>
+    <div class="pool-sub-row">
+      <span class="pool-sub">共 {{p.total}} 抽 · {{p.five}} 个五星{{if p.itemsTruncated}} · 展示最近 {{p.items.length}} 个{{/if}}</span>
+      <div class="chips">
+        {{if p.showPityTile}}<span class="chip pity">已垫 <b>{{p.currentPity}}</b> 抽</span>{{/if}}
+        {{if p.guaranteeText}}<span class="chip {{p.guaranteeClass}}">{{p.guaranteeText}}</span>{{/if}}
+        {{if p.predictionText}}<span class="chip predict">{{p.predictionText}}</span>{{/if}}
+        {{if p.nextText}}<span class="chip next">{{p.nextText}}</span>{{/if}}
+      </div>
+    </div>
+    <div class="cards-row">
+      {{if p.showPityTile}}
+      <div class="pity-tile">
+        <div class="pity-tile-label">已垫</div>
+        <div class="pity-tile-num">{{p.currentPity}}</div>
+        <div class="pity-tile-unit">抽</div>
+      </div>
+      {{/if}}
+      {{each p.items item}}
+      <div class="star-card {{item.kindClass}} {{if item.isOff}}off{{/if}}">
+        {{if item.isUp}}<span class="star-up">UP</span>{{/if}}
+        {{if item.isOff}}<span class="star-stamp">歪</span>{{/if}}
+        <div class="star-art">
+          {{if item.hasIcon}}<img src="{{item.iconSrc}}" alt="" />{{else}}<span class="star-fallback">{{item.avatarChar}}</span>{{/if}}
+        </div>
+        <div class="star-count"><b>{{item.countLabel}}</b><small>抽</small></div>
+      </div>
+      {{/each}}
+      {{if !p.hasItems}}<div class="empty-row">暂无五星记录</div>{{/if}}
+    </div>
+  </div>
+  {{/each}}
+
+  {{if !pools.length}}
+  <div class="empty-all">暂无祈愿记录</div>
+  {{/if}}
+
+  {{if notice}}
+  <div class="note">{{notice}}</div>
+  {{/if}}
+
+  <div class="footer">
+    <span>{{coverageText}} · 分析生成于 {{generatedAtText}}</span>
+    <span>仅供娱乐参考 · 记录来自米游社祈愿历史</span>
+  </div>
+</div>
+</body>
+</html>
