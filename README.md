@@ -17,19 +17,19 @@ TRSS-Yunzai 的原神抽卡记录导入与分析插件：支持米游社扫码�
 
 | 指令 | 说明 |
 | --- | --- |
-| `#抽卡导入 [&昵称/&UID]`（或 `#原神抽卡导入`） | 优先读取 miao-plugin 的米游社登录 Cookie 导入；没有可用 Cookie 时自动改为获取米游社二维码扫码导入 |
-| `#抽卡扫码 [&昵称/&UID]` | 忽略 miao-plugin Cookie，强制使用米游社 App 扫码导入 |
+| `#抽卡导入`（或 `#原神抽卡导入`） | 优先读取 miao-plugin 的米游社登录 Cookie 导入；没有可用 Cookie 时自动改为获取米游社二维码扫码导入 |
+| `#抽卡扫码` | 忽略 miao-plugin Cookie，强制使用米游社 App 扫码导入 |
 | `#抽卡选择 N` | 发现多个角色时，选择要导入的角色（5 分钟内有效） |
-| `#抽卡更新 [UID/序号] [&昵称/&UID]` | 用已保存的扫码授权或 miao-plugin 的 Cookie 更新记录并重新生成分析 |
-| `#抽卡报告 [UID/序号] [&昵称/&UID]` | 查看最近一次缓存的分析报告；无缓存时自动尝试用对的 miao Cookie 读取 |
-| `#抽卡账号 [&昵称/&UID]` | 查看已绑定账号、授权状态、最近同步时间 |
+| `#抽卡更新 [UID/序号]` | 用已保存的扫码授权或 miao-plugin 的 Cookie 更新记录并重新生成分析 |
+| `#抽卡报告 [UID/序号]` | 查看最近一次缓存的分析报告；无缓存时自动尝试用对的 miao Cookie 读取 |
+| `#抽卡账号` | 查看已绑定账号、授权状态、最近同步时间 |
 | `#抽卡切换 UID/序号` | 切换自己的默认账号（不能替他人切换） |
 | `#抽卡清除授权` | 删除自己的插件授权（保留历史报告缓存；不会删除 miao-plugin 的 Cookie） |
 | `#抽卡帮助` | 查看指令说明 |
 
 `UID/序号` 支持：不填（当前账号）、账号列表序号（1、2…）、完整 UID、UID 尾号（能唯一匹配时）。
 
-> 优先级说明：插件优先级为 1，会最先运行通用 `&目标` 预处理（让 miao-plugin 等插件也能按目标查询），并避开其它插件对 `#抽卡更新` 指令的占用；`#抽卡插件更新` 等指令仍由原插件处理。
+> 优先级说明：插件优先级为 1，避开其它插件对 `#抽卡更新` 指令的占用；`#抽卡插件更新` 等指令仍由原插件处理。
 
 ## 部署
 
@@ -88,7 +88,6 @@ docker restart TRSS_AllBot
 
 - 运行 Yunzai 的用户对插件目录有读写权限（首次运行需要创建 `data/`）
 - 机器人账号能正常收发群聊/私聊消息；QQ 官方 Bot 需先将机器人拉入群并按平台要求 @机器人 触发
-- QQ 官方 Bot 场景建议按「群聊指定对象」使用 `&昵称` / `&UID` 写法，避免第二个 @ 被平台吞掉
 - 如需复用 miao-plugin Cookie：确认已安装 miao-plugin，且 Yunzai 使用 SQLite 存储（默认 `data/db/data.db`）
 
 ## 配置
@@ -103,87 +102,19 @@ docker restart TRSS_AllBot
   "importPollMaxIntervalMs": 3000,
   "progressIntervalMs": 60000,
   "maxTimelineItems": 14,
-  "saveCredential": true,
-  "allowQueryOthers": true
+  "saveCredential": true
 }
 ```
 
 - `saveCredential`：设为 `false` 时不保存扫码授权（每次更新都要重新扫码），默认 `true`。
 - `progressIntervalMs`：长导入过程中进度提示的最小间隔。
 - `maxTimelineItems`：每个卡池在分析卡片中展示的最近五星数量（1–20，默认 14）；设为较少值可缩短图片高度。
-- `allowQueryOthers`：是否允许在群聊中 @ 他人查询对方的 Cookie/数据（默认 `true`）；设为 `false` 后仅主人（`cfg.master`）可用。
 
 修改配置后重新加载插件或重启生效。
 
-## 群聊指定对象（@某人 / &昵称 / &UID）
-
-QQ 官方 Bot 在群聊中需要先 @机器人 才能收到消息。但实测 QQ 官方群事件里第二个 @ 及后面的内容可能在适配器解析前就被清理（原始事件只剩 `#抽卡报告`，`mentions` 为空），因此推荐使用**不依赖 @ 的文本写法**：
-
-```text
-@机器人 #抽卡报告&微出玩家        # 按群名片 / 群昵称
-@机器人 #抽卡报告&1497           # 按已绑定账号的 UID 尾号
-@机器人 #抽卡更新&182851497       # 按完整 UID
-@机器人 #抽卡账号&微出玩家        # 查看对方绑定的账号
-@机器人 #抽卡导入&微出玩家        # 用对方的 miao Cookie 导入
-```
-
-也兼容空格写法：`#抽卡报告 &微出玩家`、`#抽卡报告 @微出玩家`（纯文本 @）；还支持前置写法 `&微出玩家 #抽卡报告`。如果 QQ 平台正常下发了 `mentions` / `e.at`，直接 `#抽卡报告 @群友` 也仍然支持。
-
-**通用 `&目标` 预处理（兼容 miao-plugin 等所有插件）**：
-
-QQ 官方 Bot 的群事件会把第二个 @ 直接吞掉，导致 miao-plugin 原来的“@某人查面板/深渊/信息”在官方 Bot 下失效。本插件优先级为 1，在其它插件之前运行一个 `textTargetShim` 预处理：
-
-- 识别 `#角色面板&微出玩家`、`&微出玩家 #角色面板`、`#深渊&182851497` 这类写法
-- 解析出目标用户 openid 后写入 `e.at`（与 OneBot 下 @某人 的效果一致），并把 `&目标` 从 `e.msg` 中剥离，原指令文本保持不变
-- 返回 `false` 继续交给 miao-plugin / flower-plugin 等原插件处理，因此 `#角色面板`、`#深渊`、`#练度统计` 等指令都可以按目标用户查询
-- 只有消息以 `#`/`/` 开头或以 `&目标` 开头时才检查，避免普通聊天误触发；解析失败时直接回复“没有找到/匹配到多个”，不会错误地查成发送者
-
-示例：
-
-```text
-@机器人 #角色面板&微出玩家
-@机器人 &微出玩家 #深渊
-@机器人 #抽卡报告&1497
-@机器人 #抽卡报告&微出玩家
-```
-
-`&` 目标解析逻辑（`apps/gacha.js`）：
-
-1. 先按**群成员**匹配：`e.group.getMemberMap()` 缓存 → `getGroupMemberList()` 接口 → QQBot `messages.db` 中该群发过言的历史昵称（兜底）
-2. 再按**已绑定账号**匹配：原神昵称、完整 UID、UID 尾号（`Store.findAccounts`）
-3. 找到群成员 openid 后，会自动查询 miao-plugin 数据库中该用户的米游社 Cookie 和角色列表，**从而由 QQ 昵称识别出对应的原神 UID / 祈愿数据**
-4. 如果匹配到多个同名成员或账号，会提示写完整昵称或改用 `&UID`
-
-关于“根据 QQ 名字识别原神 UID”：QQ 官方 Bot 不提供群成员的 QQ 号，只提供群昵称/群名片与 `openid`，所以流程是 **QQ 群昵称/名片 → openid → miao-plugin 中的米游社 Cookie → 原神角色 UID**；数据不足时会提示改用 `&UID`。
-
-隐私与限制：
-
-- 默认允许查询他人（`allowQueryOthers: true`）；设为 `false` 后只有主人可指定他人。
-- `#抽卡切换`、`#抽卡清除授权` 只能操作自己。
-- 报告卡片和文字版只显示 `UID 尾号`；`#抽卡账号` 会列出完整 UID 以便识别。
-
-
-### miao-plugin 支持 @他人 / &目标 的功能范围
-
-通过通用 `textTargetShim` 写入 `e.at` 并清理 `e.msg`/`e.original_msg` 后，miao-plugin 中原本依赖 `e.at` → `MysInfo.getUid/getSelfUid` → `mysInfo.uid` 的功能均可使用 `&昵称` / `&UID` 指定目标：
-
-| 功能 | 指令示例 | 说明 |
-| --- | --- | --- |
-| 角色面板/详情/伤害/武器 | `#冰神面板&微出玩家`、`#XX圣遗物&微出玩家`、`#XX伤害&微出玩家` | ProfileDetail / ProfileArtis / ProfileWeapon |
-| 面板列表/删除/排名信息 | `#面板列表&微出玩家`、`#删除面板&微出玩家` | ProfileList（`qq = e.at` 也已生效） |
-| 角色卡片 / 老婆卡片 | `#角色卡片&微出玩家`、`#老婆卡片&微出玩家` | AvatarCard / AvatarWife |
-| 深渊 / 幻想真境 / 幽境危战 / 战绩卡片 | `#深渊&微出玩家`、`#幻想真境&微出玩家`、`#幽境危战&微出玩家` | 走 `MysApi.init` → `e.at` 对应目标 UID 与 Cookie |
-| 练度统计 / 今日材料 | `#练度统计&微出玩家`、`#今日材料&微出玩家` | ProfileGrow / TodayMaterial |
-| 通用 OneBot 风格插件 | 读取 `e.at` 的其它插件 | 都会被写入目标 `e.at` |
-
-说明：miao-plugin 自带的抽卡记录/统计（`#喵喵抽卡记录` 等）虽然会通过 `getTargetUid` 取目标 UID，但读取本地记录时仍使用发送者 QQ 目录，原版对 @他人 支持并不完整；查询他人抽卡记录请使用本插件的 `#抽卡报告&昵称` / `#抽卡报告&UID`。
-
 ## 协议兼容（QQ 官方 Bot / OneBot 等）
 
-- **OneBot / 第三方 QQ 协议**：适配器会把真实的 `@某人` 解析到 `e.at`（纯 QQ 号），miao-plugin 原生的 @他人 查询（面板、卡片、深渊、战绩等）照常工作；本插件的 `textTargetShim` 只处理带 `&昵称` / `&UID` 的消息，不会干扰普通 @ 消息。
-- **`&昵称` / `&UID`** 在两种协议下都可用：
-  - QQBot 官方协议：群成员匹配得到 `botQQ:openid` 形式，写入 `e.at`
-  - OneBot 等无前缀协议：群成员匹配得到纯 QQ 号，写入 `e.at`（`makeGroupUserKey` 只在 openid 场景补前缀，不再给纯 QQ 加 `self_id:`）
+- OneBot / 第三方 QQ 协议与 QQ 官方 Bot 均可正常使用本插件的祈愿记录导入、更新与报告功能。
 - **切换协议后的数据注意**：QQ 官方 Bot 的 `user_id` 是 `botQQ:openid`，OneBot 下是纯 QQ 号，两者在 miao-plugin 数据库与本插件 `data/state.json` 中属于不同用户键。切换协议后：
   - miao-plugin 里原来只绑定在 openid 下的 Cookie/UID 不会自动映射到 QQ 号，需要在新协议下重新 `#米游社登录`（若之前 OneBot 时代绑定过 QQ 号则仍可用）
   - 本插件原来按 openid 缓存的账号/报告也不会自动迁移，发送一次 `#抽卡导入`（有 miao Cookie 时自动导入）即可在新协议下重新建立缓存
@@ -282,15 +213,12 @@ node plugins/genshin-gacha-plugin/test/handler-smoke.mjs
 # 以下脚本会读取服务器上真实的 miao Cookie 数据库并调用后端导入，按需运行
 node plugins/genshin-gacha-plugin/test/test-miao-cookie.mjs
 node plugins/genshin-gacha-plugin/test/handler-miao-smoke.mjs <QQ号或QQBot用户ID>
-node plugins/genshin-gacha-plugin/test/mention-check.mjs <被@用户的QQBot用户ID>
-node plugins/genshin-gacha-plugin/test/shim-check.mjs <目标QQBot用户ID>
 ```
 
 真实扫码登录链路需要人工用米游社 App 扫码确认，自测不会代替这一步；miao Cookie 复用链路可用 `test-miao-cookie.mjs` 验证（会真实导入一次）。
 
 ## 常见问题
 
-- **群里 @ 了别人查成了自己 / miao-plugin 的 @某人失效**：QQ 官方群事件会把第二个 @ 及后面的文字吞掉（原始事件里只剩 `#抽卡报告`），平台层面无法恢复。请改用 `&群昵称` 或 `&UID` 写法，例如 `#抽卡报告&微出玩家`、`#角色面板&微出玩家`、`#深渊&182851497`；`&目标` 会被通用预处理转成 `e.at`，miao-plugin 等原插件也能按目标查询。`&昵称` 匹配不到时会尝试按已绑定的原神昵称/UID 查找；仍失败会明确提示“没有找到”。开启 `allowQueryOthers=false` 时仅主人可查询他人。
 - **没有走 miao Cookie**：确认本 QQ 发送过 `#米游社登录` 且绑定成功（`#uid` / `#我的ck` 能查到），并确认 Yunzai 使用 SQLite；若 Cookie 失效，重新 `#米游社登录` 即可。
 - **想强制扫码**：发送 `#抽卡扫码`，会忽略 miao-plugin 的 Cookie。
 - **二维码过期**：二维码约 3 分钟有效，重新发送 `#抽卡导入` 即可。
