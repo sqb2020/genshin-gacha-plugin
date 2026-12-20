@@ -166,12 +166,15 @@ docker restart TRSS_AllBot
 
 ## 帮助卡片
 
-`#抽卡帮助` 会生成一张浅色 Liquid Glass 风格的图片帮助：顶部图片区域固定高度 360px，使用 `object-fit: cover` 居中裁切展示原神图片；“原神祈愿分析”标题区不使用独立磨砂框，而是直接叠在图片底部的渐变过渡层上，自然过渡到下方**纯色暖米白（`#f6f2ea`）背景**。
+`#抽卡帮助` 会生成一张浅色 Liquid Glass 风格的图片帮助：顶部图片区域固定高度 360px，使用 `object-fit: cover` 居中裁切展示原神图片；图片底部渐变过渡到**纯色暖米白（`#f6f2ea`）背景**，并在靠近首个功能面板的位置显示大号斜体中文标题、插件名英文副标题（`genshin-gacha-plugin`）与版本号。
+
+<img src="docs/preview/help.png" alt="#抽卡帮助 图片帮助" width="560">
 
 - 顶部图片随机选用 `https://t.alcy.cc/pc` 或 `https://t.alcy.cc/ysz` 提供的原神图片；加载失败时退回暖米白底色
-- 标题区位于图片底部渐变层上，使用深蓝灰文字，与上方纯图片自然衔接
+- 标题位于图片底部渐变层上，使用深蓝灰文字，与下方玻璃面板保留适当间距
 - 下方不再使用背景图片或整页模糊背景，仅保留纯色 `#f6f2ea`；「快速开始 / 祈愿记录 / 账号与授权」及底栏使用**唯一的单层磨砂液态玻璃**：`resources/help/lens-map.jpg` 位移贴图 + SVG `feDisplacementMap` RGB 色散 + `backdrop-filter: blur/saturate/brightness` + 白色高光描边
-- 角色头像读取 miao-plugin 本地 `face.webp`，字体沿用报告卡片的 miao-plugin 字体
+- 指令按分组卡片展示：圆形渐变底 + 白色线性图标 + 暖棕色指令标题 + 说明文字，不再使用文字徽章
+- 字体沿用报告卡片的 miao-plugin 字体
 - 图片渲染失败时自动退回纯文字帮助；对应渲染测试：`node test/help-render-check.mjs`
 
 ## 工作流程（维护参考）
