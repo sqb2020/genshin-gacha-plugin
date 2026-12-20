@@ -166,10 +166,10 @@ docker restart TRSS_AllBot
 
 ## 帮助卡片
 
-`#抽卡帮助` 会生成一张浅色 Liquid Glass 风格的图片帮助：顶部完整展示一张原神图片（不裁剪、完整可见），下方在柔光渐变与同图重度虚化的环境色上放置标题与「快速开始 / 祈愿记录 / 账号与授权」三组真实折射玻璃面板，底部标注本地加密存储与解析服务来源。
+`#抽卡帮助` 会生成一张浅色 Liquid Glass 风格的图片帮助：顶部以圆角横幅完整展示一张原神图片（宽度 980px，比下方玻璃面板略宽、不裁剪），下方在柔光渐变与同图虚化的环境色上放置标题与「快速开始 / 祈愿记录 / 账号与授权」三组真实折射玻璃面板，底部标注本地加密存储与解析服务来源。
 
 - 顶部图片随机选用 `https://t.alcy.cc/pc` 或 `https://t.alcy.cc/ysz` 提供的原神图片，按原始比例完整显示；加载失败时退回浅蓝渐变底
-- 玻璃材质参考 [liquid-glass-react](https://github.com/rdev/liquid-glass-react)（MIT）：每块面板使用 `resources/help/lens-map.jpg` 位移贴图 + SVG `feDisplacementMap` RGB 通道色散，再加 `backdrop-filter: blur/saturate/brightness`、轻微冷色通透染色和白色高光描边，减少乳白磨砂感；文字使用白色 + 深色柔和投影并位于独立锐利层，不参与折射
+- 玻璃材质参考 [liquid-glass-react](https://github.com/rdev/liquid-glass-react)（MIT）：每块面板使用 `resources/help/lens-map.jpg` 位移贴图 + SVG `feDisplacementMap` RGB 通道色散，再加 `backdrop-filter: blur/saturate/brightness`、浅白通透染色和白色高光描边，呈现乳白偏清的磨砂玻璃；文字使用白色 + 深色柔和投影并位于独立锐利层，不参与折射
 - 角色头像读取 miao-plugin 本地 `face.webp`，字体沿用报告卡片的 miao-plugin 字体
 - 图片渲染失败时自动退回纯文字帮助；对应渲染测试：`node test/help-render-check.mjs`
 
