@@ -166,10 +166,11 @@ docker restart TRSS_AllBot
 
 ## 帮助卡片
 
-`#抽卡帮助` 会生成一张浅色液态玻璃风格的图片帮助：顶部为原神图片横幅（插件名称、版本、随机角色头像），下方按「快速开始 / 祈愿记录 / 账号与授权」分组展示指令，底部标注本地加密存储与解析服务来源。
+`#抽卡帮助` 会生成一张 Liquid Glass 风格的图片帮助：全幅原神图片作为背景，标题与「快速开始 / 祈愿记录 / 账号与授权」三组指令面板使用真实折射玻璃材质，底部标注本地加密存储与解析服务来源。
 
-- 顶部横幅随机选用 `https://t.alcy.cc/pc` 或 `https://t.alcy.cc/ysz` 提供的原神图片，图片加载失败时退回浅蓝渐变底
-- 下方信息区使用浅色液态玻璃卡片 + 柔光渐变背景，角色头像读取 miao-plugin 本地 `face.webp`，字体沿用报告卡片的 miao-plugin 字体
+- 背景随机选用 `https://t.alcy.cc/pc` 或 `https://t.alcy.cc/ysz` 提供的原神图片，加载失败时退回深蓝渐变底
+- 玻璃材质参考 [liquid-glass-react](https://github.com/rdev/liquid-glass-react)（MIT）：每块面板使用 `resources/help/lens-map.jpg` 位移贴图 + SVG `feDisplacementMap` RGB 通道色散，再加 `backdrop-filter: blur/saturate`、深蓝染色和白色高光描边；文字位于独立锐利层，不参与折射
+- 角色头像读取 miao-plugin 本地 `face.webp`，字体沿用报告卡片的 miao-plugin 字体
 - 图片渲染失败时自动退回纯文字帮助；对应渲染测试：`node test/help-render-check.mjs`
 
 ## 工作流程（维护参考）

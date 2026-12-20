@@ -11,6 +11,7 @@ const HELP_BACKGROUNDS = [
 ]
 
 let cachedVersion = ''
+let cachedLensMap = null
 
 function getPluginVersion() {
   if (cachedVersion) return cachedVersion
@@ -21,6 +22,17 @@ function getPluginVersion() {
     cachedVersion = '1.5.3'
   }
   return cachedVersion
+}
+
+function getLensMap() {
+  if (cachedLensMap !== null) return cachedLensMap
+  try {
+    const file = path.join(resourcesDir, 'help', 'lens-map.jpg')
+    cachedLensMap = 'data:image/jpeg;base64,' + fs.readFileSync(file).toString('base64')
+  } catch {
+    cachedLensMap = ''
+  }
+  return cachedLensMap
 }
 
 export function buildHelpSections() {
@@ -83,6 +95,7 @@ export function buildHelpTemplateData() {
     subtitle: '祈愿记录导入 · 抽卡分析报告',
     avatarSrc: pickRandomCharacterIcon(),
     backgroundUrl,
+    lensMap: getLensMap(),
     sections: buildHelpSections(),
     footerTitle: '授权仅加密保存在本机',
     footerDesc: 'AES-256-GCM 加密存储 · 祈愿记录来自米游社历史 · 解析服务由非小酋提供',
