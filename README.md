@@ -168,8 +168,8 @@ docker restart TRSS_AllBot
 
 `#抽卡帮助` 会生成一张浅色 Liquid Glass 风格的图片帮助：全幅原神图片作为背景，标题与「快速开始 / 祈愿记录 / 账号与授权」三组指令面板使用真实折射玻璃材质，底部标注本地加密存储与解析服务来源。
 
-- 背景随机选用 `https://t.alcy.cc/pc` 或 `https://t.alcy.cc/ysz` 提供的原神图片，外层叠加浅色柔光纱幕，加载失败时退回浅蓝渐变底
-- 玻璃材质参考 [liquid-glass-react](https://github.com/rdev/liquid-glass-react)（MIT）：每块面板使用 `resources/help/lens-map.jpg` 位移贴图 + SVG `feDisplacementMap` RGB 通道色散，再加 `backdrop-filter: blur/saturate/brightness`、乳白磨砂染色和白色高光描边；文字使用深蓝灰 `#173153` 并位于独立锐利层，不参与折射
+- 背景随机选用 `https://t.alcy.cc/pc` 或 `https://t.alcy.cc/ysz` 提供的原神图片，外层仅叠加很薄的浅色柔光，加载失败时退回浅蓝渐变底
+- 玻璃材质参考 [liquid-glass-react](https://github.com/rdev/liquid-glass-react)（MIT）：每块面板使用 `resources/help/lens-map.jpg` 位移贴图 + SVG `feDisplacementMap` RGB 通道色散，再加 `backdrop-filter: blur/saturate/brightness`、轻微冷色通透染色和白色高光描边，减少乳白磨砂感；文字使用白色 + 深色柔和投影并位于独立锐利层，不参与折射
 - 角色头像读取 miao-plugin 本地 `face.webp`，字体沿用报告卡片的 miao-plugin 字体
 - 图片渲染失败时自动退回纯文字帮助；对应渲染测试：`node test/help-render-check.mjs`
 
