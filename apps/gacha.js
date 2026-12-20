@@ -3,6 +3,7 @@ import { Store, accountKey } from '../components/Store.js'
 import { GachaService, GachaError, isTransientError, sleep } from '../components/GachaService.js'
 import { makeQrPng } from '../components/QrPng.js'
 import { replyReport } from '../components/Render.js'
+import { replyHelp } from '../components/Help.js'
 import {
   buildGachaSourceUrl,
   getMiaoRolesForUser,
@@ -1100,23 +1101,7 @@ export async function handleClearAuth(plugin, e) {
 }
 
 export async function handleHelp(plugin, e) {
-  const lines = [
-    '【原神抽卡分析】',
-    '· #抽卡导入 [@某人] — 优先复用 miao-plugin 的米游社登录 Cookie；没有可用 Cookie 时用米游社 App 扫码导入',
-    '· #抽卡扫码 [@某人] — 忽略 miao-plugin Cookie，强制使用米游社 App 扫码导入',
-    '· #抽卡选择 N — 发现多个角色时选择要导入的角色',
-    '· #抽卡更新 [UID/序号] [@某人] — 用已保存授权或 miao-plugin Cookie 更新记录并重新分析',
-    '· #抽卡报告 [UID/序号] [@某人] — 查看最近一次缓存的分析报告；无缓存时自动尝试用 miao Cookie 读取',
-    '· #抽卡账号 [@某人] — 查看已绑定账号与授权状态（扫码授权 / Cookie授权）',
-    '· #抽卡切换 UID/序号 — 切换自己的默认账号',
-    '· #抽卡清除授权 — 删除本插件保存的授权（不会删除 miao-plugin 的 cookie）',
-    '群聊指定对象：QQ 官方 Bot 需先 @机器人 唤醒；可用 &昵称 或 &UID 指定群友/账号，例如：@机器人 #抽卡报告&群友昵称、@机器人 #抽卡更新&182851497、@机器人 #抽卡账号&群友昵称。',
-    '也支持消息里的 @某人 / @#已有测试：若平台没有下发第二个 @，请改用 &昵称 或 &UID 的写法（不依赖 QQ 的 @ 解析）。',
-    '&昵称 会优先在当前群成员里匹配群名片/昵称；找不到时会匹配已绑定账号的原神昵称；&UID 会匹配已绑定账号的 UID 或尾号。',
-    '通用用法：&昵称 / &UID 也可配合 miao-plugin 等插件指令使用，例如：#角色面板&微出玩家、#深渊&182851497（会把目标写成 e.at 后交给原插件处理）。',
-    '说明：会读取被 @ 用户的 miao-plugin Cookie 与抽卡数据，可通过 data/config.json 的 allowQueryOthers=false 关闭（关闭后仅主人可用）。',
-  ]
-  return e.reply(lines.join('\n'), true)
+  return replyHelp(e)
 }
 
 function extractShimSpec(msg) {

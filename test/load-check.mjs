@@ -12,7 +12,7 @@ globalThis.logger = {
 }
 
 const mod = await import('../index.js')
-const { handleHelp } = await import('../apps/gacha.js')
+const { buildHelpText } = await import('../components/Help.js')
 const Cls = mod.GenshinGachaPlugin
 assert.ok(Cls, 'plugin class exported')
 const inst = new Cls()
@@ -39,9 +39,8 @@ for (const [msg, idx] of cases) {
 for (const msg of ['#抽卡分析', '#抽卡记录', '#喵喵抽卡分析']) {
   assert.ok(!inst.rule.some(r => new RegExp(r.reg).test(msg)), msg + ' should not match gacha rules')
 }
-let replied = ''
-const fakeE = { user_id: '10001', msg: '#抽卡帮助', reply: async m => { replied = String(m); return true } }
-await handleHelp(inst, fakeE)
-assert.ok(replied.includes('#抽卡导入') && replied.includes('#抽卡清除授权'))
+const helpText = buildHelpText()
+assert.ok(helpText.includes('#抽卡导入') && helpText.includes('#抽卡清除授权'))
+assert.ok(!helpText.includes('@') && !helpText.includes('&'), 'help text should focus on core commands only')
 console.log('plugin load & rules ok, rules=', inst.rule.length)
 process.exit(0)

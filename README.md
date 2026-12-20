@@ -12,6 +12,7 @@ TRSS-Yunzai 的原神抽卡记录导入与分析插件：支持米游社扫码�
 - 报告与五星记录缓存在本地，`#抽卡报告` 可离线查看最近一次结果
 - 纯 Node / 零 npm 依赖（二维码生成使用内置的 MIT 库 `qrcode-generator`）
 - 控制台日志前缀为 `[gacha]`
+- `#抽卡帮助` 输出图片化指令卡片，背景随机使用 `https://t.alcy.cc/pc` / `https://t.alcy.cc/ysz` 的原神图片
 
 ## 指令
 
@@ -25,7 +26,7 @@ TRSS-Yunzai 的原神抽卡记录导入与分析插件：支持米游社扫码�
 | `#抽卡账号` | 查看已绑定账号、授权状态、最近同步时间 |
 | `#抽卡切换 UID/序号` | 切换自己的默认账号（不能替他人切换） |
 | `#抽卡清除授权` | 删除自己的插件授权（保留历史报告缓存；不会删除 miao-plugin 的 Cookie） |
-| `#抽卡帮助` | 查看指令说明 |
+| `#抽卡帮助` | 查看图片版指令帮助（渲染失败时自动退回文字） |
 
 `UID/序号` 支持：不填（当前账号）、账号列表序号（1、2…）、完整 UID、UID 尾号（能唯一匹配时）。
 
@@ -162,6 +163,14 @@ docker restart TRSS_AllBot
 
 - 头像读取自 `miao-plugin/resources/meta-gs/character/<角色>/imgs/face.webp` 与 `miao-plugin/resources/meta-gs/weapon/<类型>/<武器>/icon.webp`（`components/Icons.js` 扫描建索引，缺失时用首字占位），不再下载外链头像，也不再维护 `data/icons` 缓存。
 - 导入完成后额外请求一次五星记录接口（包含 `guarantee_type`、`up_status` 等）并与报告一起写入本地缓存，用来生成完整五星卡片墙与连 UP/连歪、最长出金间隔等统计；旧缓存没有五星记录时，`#抽卡报告` 会自动按 `lastImportId` 回填一次。
+
+## 帮助卡片
+
+`#抽卡帮助` 会生成一张与报告卡片同风格的图片帮助：顶部显示插件名称与版本，中间按「快速开始 / 祈愿记录 / 账号与授权」分组展示指令，底部标注本地加密存储与解析服务来源。
+
+- 背景随机选用 `https://t.alcy.cc/pc` 或 `https://t.alcy.cc/ysz` 提供的原神图片，加载失败时退回深色渐变底
+- 角色头像读取 miao-plugin 本地 `face.webp`，字体沿用报告卡片的 miao-plugin 字体
+- 图片渲染失败时自动退回纯文字帮助；对应渲染测试：`node test/help-render-check.mjs`
 
 ## 工作流程（维护参考）
 
