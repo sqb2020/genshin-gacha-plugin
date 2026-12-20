@@ -16,17 +16,25 @@ body {
   position: relative;
   width: 1000px;
   overflow: hidden;
-  background: #f4f9ff;
+  background: #f6f2ea;
 }
-.hero-stage { position: relative; width: 1000px; height: 440px; overflow: hidden; background: #dfeaf7; }
-.hero-art { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 32%; }
+.hero-stage { position: relative; z-index: 2; width: 1000px; height: 360px; overflow: hidden; background: transparent; }
+.hero-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 32%;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 60%, rgba(0, 0, 0, 0.72) 78%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 60%, rgba(0, 0, 0, 0.72) 78%, transparent 100%);
+}
 .hero-fade {
   position: absolute;
   left: 0; right: 0; bottom: 0;
   height: 250px;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(244, 249, 255, 0) 0%, rgba(244, 249, 255, 0.22) 30%, rgba(244, 249, 255, 0.58) 56%, rgba(244, 249, 255, 0.88) 80%, #f4f9ff 100%);
+  background: linear-gradient(180deg, rgba(246, 242, 234, 0) 0%, rgba(246, 242, 234, 0.26) 38%, rgba(246, 242, 234, 0.64) 72%, rgba(246, 242, 234, 0.88) 90%, #f6f2ea 100%);
 }
 .hero {
   position: absolute;
@@ -41,13 +49,10 @@ body {
 }
 .page-body {
   position: relative;
+  z-index: 1;
   padding: 14px 22px 20px;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse 58% 38% at 6% 16%, rgba(255, 205, 231, 0.52), transparent 66%),
-    radial-gradient(ellipse 50% 38% at 96% 8%, rgba(170, 217, 255, 0.58), transparent 68%),
-    radial-gradient(ellipse 55% 40% at 46% 100%, rgba(177, 246, 228, 0.48), transparent 68%),
-    linear-gradient(180deg, #f4f9ff 0%, #fbf8ff 50%, #f4fffc 100%);
+  background: #f6f2ea;
 }
 .filter-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
 .page-inner { position: relative; z-index: 1; }

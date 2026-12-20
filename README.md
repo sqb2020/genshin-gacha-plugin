@@ -166,11 +166,11 @@ docker restart TRSS_AllBot
 
 ## 帮助卡片
 
-`#抽卡帮助` 会生成一张浅色 Liquid Glass 风格的图片帮助：顶部图片区域固定高度 440px（约占整张卡片高度的 1/3），使用 `object-fit: cover` 居中裁切展示原神图片；“原神祈愿分析”标题区不再使用独立磨砂框，而是直接叠在图片底部的渐变过渡层上，自然连接到下方浅色背景。
+`#抽卡帮助` 会生成一张浅色 Liquid Glass 风格的图片帮助：顶部图片区域固定高度 360px，使用 `object-fit: cover` 居中裁切展示原神图片；“原神祈愿分析”标题区不使用独立磨砂框，而是直接叠在图片底部的渐变过渡层上，自然过渡到下方**纯色暖米白（`#f6f2ea`）背景**。
 
-- 顶部图片随机选用 `https://t.alcy.cc/pc` 或 `https://t.alcy.cc/ysz` 提供的原神图片；加载失败时退回浅蓝渐变底
+- 顶部图片随机选用 `https://t.alcy.cc/pc` 或 `https://t.alcy.cc/ysz` 提供的原神图片；加载失败时退回暖米白底色
 - 标题区位于图片底部渐变层上，使用深蓝灰文字，与上方纯图片自然衔接
-- 下方「快速开始 / 祈愿记录 / 账号与授权」及底栏使用**唯一的单层磨砂液态玻璃**：`resources/help/lens-map.jpg` 位移贴图 + SVG `feDisplacementMap` RGB 色散 + `backdrop-filter: blur/saturate/brightness` + 白色高光描边；不再叠加整页虚化背景或第二层磨砂
+- 下方不再使用背景图片或整页模糊背景，仅保留纯色 `#f6f2ea`；「快速开始 / 祈愿记录 / 账号与授权」及底栏使用**唯一的单层磨砂液态玻璃**：`resources/help/lens-map.jpg` 位移贴图 + SVG `feDisplacementMap` RGB 色散 + `backdrop-filter: blur/saturate/brightness` + 白色高光描边
 - 角色头像读取 miao-plugin 本地 `face.webp`，字体沿用报告卡片的 miao-plugin 字体
 - 图片渲染失败时自动退回纯文字帮助；对应渲染测试：`node test/help-render-check.mjs`
 
