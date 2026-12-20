@@ -16,38 +16,39 @@ body {
   position: relative;
   width: 1000px;
   overflow: hidden;
-  background: #e9f2fd;
+  background: #f4f9ff;
 }
-.hero-art-wrap { position: relative; z-index: 1; width: 992px; height: 124px; margin: 8px auto 0; border-radius: 22px; overflow: hidden; background: #122445; line-height: 0; box-shadow: 0 10px 26px rgba(20, 48, 88, 0.18); }
-.hero-art { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 34%; }
+.hero-stage { position: relative; width: 1000px; overflow: hidden; background: #dfeaf7; }
+.hero-art { display: block; width: 1000px; height: auto; }
+.hero-fade {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 250px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(244, 249, 255, 0) 0%, rgba(244, 249, 255, 0.22) 30%, rgba(244, 249, 255, 0.58) 56%, rgba(244, 249, 255, 0.88) 80%, #f4f9ff 100%);
+}
+.hero {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 0 26px 18px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
 .page-body {
   position: relative;
   padding: 14px 22px 20px;
   overflow: hidden;
-  background: linear-gradient(160deg, #f7faff 0%, #fefbff 48%, #f6fffd 100%);
+  background:
+    radial-gradient(ellipse 58% 38% at 6% 16%, rgba(255, 205, 231, 0.52), transparent 66%),
+    radial-gradient(ellipse 50% 38% at 96% 8%, rgba(170, 217, 255, 0.58), transparent 68%),
+    radial-gradient(ellipse 55% 40% at 46% 100%, rgba(177, 246, 228, 0.48), transparent 68%),
+    linear-gradient(180deg, #f4f9ff 0%, #fbf8ff 50%, #f4fffc 100%);
 }
-.page-body::before {
-  content: "";
-  position: absolute;
-  inset: -60px;
-  z-index: 0;
-  background-image: var(--bg-url);
-  background-size: cover;
-  background-position: center bottom;
-  filter: blur(28px) saturate(155%) brightness(1.12);
-  opacity: 0.38;
-  transform: scale(1.08);
-  pointer-events: none;
-}
-.page-body::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.14) 46%, rgba(240, 250, 255, 0.28));
-  pointer-events: none;
-}
-.page-inner { position: relative; z-index: 1; }
 .filter-defs { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
 .page-inner { position: relative; z-index: 1; }
 
@@ -76,7 +77,7 @@ body {
   inset: 0;
   z-index: 1;
   border-radius: inherit;
-  background: linear-gradient(148deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.15) 46%, rgba(240, 250, 255, 0.27));
+  background: linear-gradient(148deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.18) 46%, rgba(240, 250, 255, 0.30));
   pointer-events: none;
 }
 .liquid__rim {
@@ -106,7 +107,6 @@ body {
 .liquid__content { position: relative; z-index: 3; }
 
 /* Hero */
-.hero { margin-top: 0; padding: 20px 24px; border-radius: 32px; }
 .hero-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .hero-main { display: flex; align-items: center; gap: 18px; min-width: 0; }
 .avatar-ring {
@@ -134,18 +134,18 @@ body {
   font-size: 39px;
   line-height: 1.16;
   letter-spacing: 3px;
-  color: #ffffff;
-  text-shadow: 0 2px 12px rgba(2, 10, 28, 0.78), 0 1px 2px rgba(2, 10, 28, 0.62);
+  color: #173153;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.88), 0 0 18px rgba(255, 255, 255, 0.72);
 }
 .hero-sub { margin-top: 7px; font-size: 15px; letter-spacing: 0.8px; color: #36526f; }
 .hero-side {
   flex: 0 0 auto;
-  padding: 10px 16px;
-  border-radius: 18px;
+  padding: 2px 4px 2px 18px;
   text-align: right;
-  background: rgba(255, 255, 255, 0.38);
-  border: 1px solid rgba(255, 255, 255, 0.82);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
+  background: transparent;
+  border: 0;
+  border-left: 1px solid rgba(55, 90, 130, 0.26);
+  box-shadow: none;
 }
 .side-top { font-size: 10px; letter-spacing: 2.2px; color: #5a738e; }
 .side-main { margin-top: 3px; font-size: 19px; letter-spacing: 0.6px; color: #1f7f8c; }
@@ -173,9 +173,9 @@ body {
   min-height: 92px;
   padding: 12px 12px 11px;
   border-radius: 17px;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.40), rgba(255, 255, 255, 0.20)), rgba(16, 36, 68, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.60);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.58), 0 3px 10px rgba(4, 12, 32, 0.11);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.28), rgba(255, 255, 255, 0.12));
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52), 0 2px 8px rgba(4, 12, 32, 0.08);
 }
 .item-icon {
   width: 42px;
@@ -274,14 +274,11 @@ body {
     </defs>
   </svg>
 
-  <div class="hero-art-wrap"><img class="hero-art" src="{{backgroundUrl}}" alt="" /></div>
-  <div class="page-body" style="--bg-url: url('{{backgroundUrl}}');">
-  <div class="page-inner">
-    <header class="liquid hero">
-      <span class="liquid__warp" aria-hidden="true"></span>
-      <span class="liquid__tint" aria-hidden="true"></span>
-      <span class="liquid__rim" aria-hidden="true"></span>
-      <div class="liquid__content hero-row">
+  <div class="hero-stage">
+    <img class="hero-art" src="{{backgroundUrl}}" alt="" />
+    <div class="hero-fade" aria-hidden="true"></div>
+    <header class="hero">
+      <div class="hero-row">
         <div class="hero-main">
           <div class="avatar-ring">{{if avatarSrc}}<img src="{{avatarSrc}}" alt="" />{{else}}<span>祈</span>{{/if}}</div>
           <div class="hero-copy">
@@ -297,6 +294,9 @@ body {
         </div>
       </div>
     </header>
+  </div>
+  <div class="page-body">
+  <div class="page-inner">
 
     {{each sections sec}}
     <section class="liquid panel">
