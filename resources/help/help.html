@@ -8,7 +8,7 @@
 html, body { width: 1000px; }
 body {
   background: #e8f1fb;
-  color: #ffffff;
+  color: #173153;
   font-family: "GachaBold", "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -18,13 +18,13 @@ body {
   overflow: hidden;
   background: #e9f2fd;
 }
-.hero-art-wrap { position: relative; z-index: 1; width: 980px; height: 124px; margin: 10px auto 0; border-radius: 22px; overflow: hidden; background: #122445; line-height: 0; box-shadow: 0 10px 26px rgba(20, 48, 88, 0.18); }
+.hero-art-wrap { position: relative; z-index: 1; width: 992px; height: 124px; margin: 8px auto 0; border-radius: 22px; overflow: hidden; background: #122445; line-height: 0; box-shadow: 0 10px 26px rgba(20, 48, 88, 0.18); }
 .hero-art { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 34%; }
 .page-body {
   position: relative;
   padding: 14px 22px 20px;
   overflow: hidden;
-  background: linear-gradient(160deg, #eef5ff 0%, #f7f4ff 48%, #ecfaf8 100%);
+  background: linear-gradient(160deg, #f7faff 0%, #fefbff 48%, #f6fffd 100%);
 }
 .page-body::before {
   content: "";
@@ -34,8 +34,8 @@ body {
   background-image: var(--bg-url);
   background-size: cover;
   background-position: center bottom;
-  filter: blur(28px) saturate(170%);
-  opacity: 0.78;
+  filter: blur(28px) saturate(155%) brightness(1.12);
+  opacity: 0.38;
   transform: scale(1.08);
   pointer-events: none;
 }
@@ -44,7 +44,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.06) 46%, rgba(232, 245, 255, 0.20));
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.14) 46%, rgba(240, 250, 255, 0.28));
   pointer-events: none;
 }
 .page-inner { position: relative; z-index: 1; }
@@ -66,8 +66,8 @@ body {
   inset: 0;
   z-index: 0;
   border-radius: inherit;
-  -webkit-backdrop-filter: blur(11px) saturate(165%) brightness(1.03);
-  backdrop-filter: blur(11px) saturate(165%) brightness(1.03);
+  -webkit-backdrop-filter: blur(12px) saturate(160%) brightness(1.05);
+  backdrop-filter: blur(12px) saturate(160%) brightness(1.05);
   filter: url(#liquid-glass-filter);
   pointer-events: none;
 }
@@ -76,7 +76,7 @@ body {
   inset: 0;
   z-index: 1;
   border-radius: inherit;
-  background: linear-gradient(148deg, rgba(255, 255, 255, 0.24), rgba(247, 252, 255, 0.08) 46%, rgba(232, 245, 255, 0.20));
+  background: linear-gradient(148deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.15) 46%, rgba(240, 250, 255, 0.27));
   pointer-events: none;
 }
 .liquid__rim {
@@ -127,8 +127,8 @@ body {
   color: #2b5e8e; font-size: 30px;
 }
 .hero-copy { min-width: 0; }
-.kicker { font-size: 12.5px; letter-spacing: 2.8px; color: rgba(255, 255, 255, 0.88); text-transform: uppercase; text-shadow: 0 1px 6px rgba(4, 12, 32, 0.55); }
-.kicker b { font-family: "GachaNum", "GachaBold", sans-serif; color: #c8fff4; font-weight: normal; letter-spacing: 1px; }
+.kicker { font-size: 12.5px; letter-spacing: 2.8px; color: #4a6886; text-transform: uppercase; }
+.kicker b { font-family: "GachaNum", "GachaBold", sans-serif; color: #1f7f8c; font-weight: normal; letter-spacing: 1px; }
 .hero h1 {
   margin-top: 6px;
   font-size: 39px;
@@ -137,19 +137,19 @@ body {
   color: #ffffff;
   text-shadow: 0 2px 12px rgba(2, 10, 28, 0.78), 0 1px 2px rgba(2, 10, 28, 0.62);
 }
-.hero-sub { margin-top: 7px; font-size: 15px; letter-spacing: 0.8px; color: rgba(255, 255, 255, 0.94); text-shadow: 0 1px 8px rgba(4, 12, 32, 0.58); }
+.hero-sub { margin-top: 7px; font-size: 15px; letter-spacing: 0.8px; color: #36526f; }
 .hero-side {
   flex: 0 0 auto;
   padding: 10px 16px;
   border-radius: 18px;
   text-align: right;
-  background: rgba(16, 36, 70, 0.16);
-  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: rgba(255, 255, 255, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.82);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42);
 }
-.side-top { font-size: 10px; letter-spacing: 2.2px; color: rgba(255, 255, 255, 0.82); }
-.side-main { margin-top: 3px; font-size: 19px; letter-spacing: 0.6px; color: #c8fff4; text-shadow: 0 1px 8px rgba(4, 12, 32, 0.52); }
-.side-sub { margin-top: 3px; font-size: 11px; letter-spacing: 1.2px; color: rgba(255, 255, 255, 0.88); }
+.side-top { font-size: 10px; letter-spacing: 2.2px; color: #5a738e; }
+.side-main { margin-top: 3px; font-size: 19px; letter-spacing: 0.6px; color: #1f7f8c; }
+.side-sub { margin-top: 3px; font-size: 11px; letter-spacing: 1.2px; color: #486480; }
 
 /* Panels */
 .panel { margin-top: 15px; padding: 17px 20px 19px; border-radius: 28px; }
@@ -160,11 +160,11 @@ body {
   gap: 14px;
   padding-bottom: 11px;
   margin-bottom: 13px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.30);
+  border-bottom: 1px solid rgba(66, 102, 144, 0.22);
 }
-.panel-kicker { font-size: 11px; letter-spacing: 2.1px; color: rgba(255, 255, 255, 0.86); text-shadow: 0 1px 6px rgba(4, 12, 32, 0.48); }
-.panel h2 { margin-top: 3px; font-size: 23px; letter-spacing: 1.5px; color: #ffffff; text-shadow: 0 2px 10px rgba(2, 10, 28, 0.74), 0 1px 2px rgba(2, 10, 28, 0.58); }
-.panel-hint { padding-bottom: 3px; font-size: 12px; letter-spacing: 0.5px; color: rgba(255, 255, 255, 0.88); text-shadow: 0 1px 6px rgba(4, 12, 32, 0.46); }
+.panel-kicker { font-size: 11px; letter-spacing: 2.1px; color: #4f6c89; }
+.panel h2 { margin-top: 3px; font-size: 23px; letter-spacing: 1.5px; color: #1b3859; }
+.panel-hint { padding-bottom: 3px; font-size: 12px; letter-spacing: 0.5px; color: #466480; }
 .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 11px; }
 .item {
   display: flex;
@@ -173,9 +173,9 @@ body {
   min-height: 92px;
   padding: 12px 12px 11px;
   border-radius: 17px;
-  background: linear-gradient(155deg, rgba(16, 36, 68, 0.24), rgba(12, 28, 56, 0.12)), rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.42);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 3px 10px rgba(4, 12, 32, 0.12);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.40), rgba(255, 255, 255, 0.20)), rgba(16, 36, 68, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.60);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.58), 0 3px 10px rgba(4, 12, 32, 0.11);
 }
 .item-icon {
   width: 42px;
@@ -205,16 +205,14 @@ body {
   font-size: 14.6px;
   line-height: 1.45;
   letter-spacing: 0.3px;
-  color: #ffffff;
-  text-shadow: 0 1px 8px rgba(2, 10, 28, 0.78), 0 1px 2px rgba(2, 10, 28, 0.62);
+  color: #173153;
   word-break: break-word;
 }
 .desc {
   margin-top: 4px;
   font-size: 12px;
   line-height: 1.55;
-  color: rgba(244, 250, 255, 0.92);
-  text-shadow: 0 1px 8px rgba(2, 10, 28, 0.72), 0 1px 2px rgba(2, 10, 28, 0.52);
+  color: #34516e;
   word-break: break-word;
 }
 
@@ -243,19 +241,19 @@ body {
   text-shadow: 0 1px 2px rgba(20, 60, 40, 0.3);
 }
 .footer-copy { min-width: 0; flex: 1; }
-.footer-copy b { display: block; font-size: 14.5px; letter-spacing: 0.4px; font-weight: normal; color: #ffffff; text-shadow: 0 1px 7px rgba(4, 12, 32, 0.56); }
-.footer-copy span { display: block; margin-top: 3px; font-size: 11.5px; line-height: 1.45; color: rgba(244, 250, 255, 0.90); text-shadow: 0 1px 6px rgba(4, 12, 32, 0.50); }
-.footer-version { font-family: "GachaNum", "GachaBold", sans-serif; font-size: 21px; letter-spacing: 1px; color: #c8fff4; text-shadow: 0 1px 8px rgba(4, 12, 32, 0.48); }
+.footer-copy b { display: block; font-size: 14.5px; letter-spacing: 0.4px; font-weight: normal; color: #173153; }
+.footer-copy span { display: block; margin-top: 3px; font-size: 11.5px; line-height: 1.45; color: #34516e; }
+.footer-version { font-family: "GachaNum", "GachaBold", sans-serif; font-size: 21px; letter-spacing: 1px; color: #1f7f8c; }
 .copyright {
   margin-top: 13px;
   padding-bottom: 2px;
   text-align: center;
   font-size: 12px;
   letter-spacing: 1px;
-  color: rgba(255, 255, 255, 0.88);
-  text-shadow: 0 1px 8px rgba(4, 12, 32, 0.58);
+  color: #456380;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
 }
-.copyright b { font-family: "GachaNum", "GachaBold", sans-serif; color: #c8fff4; font-weight: normal; }
+.copyright b { font-family: "GachaNum", "GachaBold", sans-serif; color: #1f7f8c; font-weight: normal; }
 </style>
 </head>
 <body>
